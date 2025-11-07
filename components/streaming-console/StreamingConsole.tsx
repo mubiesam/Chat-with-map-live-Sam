@@ -46,6 +46,7 @@ const useMediaQuery = (query: string) => {
     return () => media.removeEventListener('change', listener);
   }, [matches, query]);
 
+  // FIX: The hook should return its state variable `matches`, not an undefined variable.
   return matches;
 };
 
@@ -59,7 +60,7 @@ export default function StreamingConsole() {
     heldGroundedResponse,
     clearHeldGroundedResponse,
   } = useLiveAPIContext();
-  const { systemPrompt, voice } = useSettings();
+  const { systemPrompt, voice, model } = useSettings();
   const { tools } = useTools();
   const turns = useLogStore(state => state.turns);
   const { showSystemMessages } = useUI();
@@ -68,7 +69,7 @@ export default function StreamingConsole() {
   );
   const scrollRef = useRef<HTMLDivElement>(null);
   const isMobile = useMediaQuery('(max-width: 768px)');
-  const { t } = useLocalizationStore();
+  const { t, language } = useLocalizationStore();
 
   const displayedTurns = showSystemMessages
     ? turns
@@ -113,8 +114,13 @@ export default function StreamingConsole() {
       },
     };
 
+    const incompatibleModels = ['gemini-live-2.5-flash-preview', 'gemini-2.0-flash-live-001'];
+    if (language === 'zh-TW' && !incompatibleModels.includes(model)) {
+      config.speechConfig.voiceConfig.prebuiltVoiceConfig.languageCode = 'zh-TW';
+    }
+
     setConfig(config);
-  }, [setConfig, systemPrompt, tools, voice]);
+  }, [setConfig, systemPrompt, tools, voice, language, model]);
 
   useEffect(() => {
     const { addTurn, updateLastTurn, mergeIntoLastAgentTurn } =

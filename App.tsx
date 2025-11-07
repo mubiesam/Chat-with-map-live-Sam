@@ -248,7 +248,7 @@ function App() {
     <div className="App">
     <APIProvider
                 version={'alpha'}
-                apiKey={'AIzaSyCYTvt7YMcKjSNTnBa42djlndCeDvZHkr0'}
+                apiKey={'AIzaSyBL_wYY48C7NpWsI52XlTs058l9ePMPNhU'}
                 solutionChannel={"gmp_aistudio_itineraryapplet_v1.0.0"}>  
       <AppComponent />
     </APIProvider>

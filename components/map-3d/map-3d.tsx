@@ -34,18 +34,11 @@ import {useMap3DCameraEvents} from './use-map-3d-camera-events';
 import {useCallbackRef, useDeepCompareEffect} from './utility-hooks';
 
 import './map-3d-types';
+// FIX: Import moved types from map-3d-types.ts to resolve circular dependency and type errors.
+import { Map3DProps, Map3DCameraProps } from './map-3d-types';
 
-export type Map3DProps = google.maps.maps3d.Map3DElementOptions & {
-  onCameraChange?: (cameraProps: Map3DCameraProps) => void;
-};
-
-export type Map3DCameraProps = {
-  center: google.maps.LatLngAltitudeLiteral;
-  range: number;
-  heading: number;
-  tilt: number;
-  roll: number;
-};
+// FIX: Re-export types to maintain the module's public API.
+export type { Map3DProps, Map3DCameraProps };
 
 export const Map3D = forwardRef(
   (

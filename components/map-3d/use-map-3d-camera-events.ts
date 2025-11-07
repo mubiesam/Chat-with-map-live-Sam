@@ -23,7 +23,8 @@
 
 // FIX: Added missing React imports.
 import {useEffect, useRef} from 'react';
-import {Map3DCameraProps} from './map-3d';
+// FIX: Update import path after type relocation.
+import {Map3DCameraProps} from './map-3d-types';
 
 const cameraPropNames = ['center', 'range', 'heading', 'tilt', 'roll'] as const;
 

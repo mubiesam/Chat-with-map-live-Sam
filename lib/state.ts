@@ -130,8 +130,8 @@ export const translations = {
     model: '模型',
     voice: '語音',
     showSystemMessages: '顯示系統訊息',
-    exportLogs: '匯出日誌',
-    resetSession: '重設會話',
+    exportLogs: '匯出工作階段記錄',
+    resetSession: '重設工作階段記錄',
     language: '語言',
 
     // ErrorScreen
@@ -144,12 +144,12 @@ export const translations = {
     callingTool: '正在呼叫工具...',
 
     // use-live-api
-    sessionEnded: "會話已結束。按 '播放' 開始新會話。",
+    sessionEnded: "工作階段已結束。按 '播放' 開始新工作階段。",
 
     // tool-registry
     geoServiceUnavailable: '地理編碼服務不可用。',
     geoCouldNotFind: (location: string) => `找不到 "${location}" 的位置。`,
-    geoError: (location: string) => `嘗試尋找 "${location}" 的位置時發生錯誤。請查看瀏覽器控制台以獲取詳細資訊。`,
+    geoError: (location: string) => `嘗試尋找 "${location}" 的位置時發生錯誤。請查看瀏覽器主控台以獲取詳細資訊。`,
     invalidArgs: 'frameEstablishingShot 的參數無效。您必須提供 `geocode` 字串或數字 `lat` 和 `lng` 值。',
     invalidLocations: '找不到任何有效的地點來框選。',
     elevationUnavailable: '海拔庫不可用。',
